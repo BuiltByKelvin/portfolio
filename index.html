@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -334,6 +333,7 @@ nav {
     font-size:12px;
 }
 
+/* BOLD HERO PHOTO */
 .hero-image img {
     width:100%;
     height:490px;
@@ -341,7 +341,7 @@ nav {
     object-position:center;
     border-radius:15px;
     border:1px solid var(--border);
-    filter:saturate(.8);
+    filter:saturate(1.1) contrast(1.08);
 }
 
 .image-frame {
@@ -436,12 +436,15 @@ nav {
     position:relative;
 }
 
+/* BOLD ABOUT PHOTO */
 .about-image img {
     height:470px;
     width:100%;
     object-fit:cover;
+    object-position:center;
     border-radius:12px;
     border:1px solid var(--border);
+    filter:saturate(1.1) contrast(1.08);
 }
 
 .about-badge {
@@ -490,45 +493,98 @@ nav {
     display:grid;
     grid-template-columns:repeat(2,1fr);
     gap:25px;
+    align-items:stretch;
 }
 
+/* TRANSPARENT GLASS SERVICE CARD */
 .service-card {
-    background:var(--card);
-    border:1px solid var(--border);
+    background:rgba(255, 255, 255, 0.04);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    border:1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 10px 30px rgba(0, 0, 0, 0.25);
     border-radius:13px;
     overflow:hidden;
     transition:.35s;
+    display:flex;
+    flex-direction:column;
+    height:100%;
 }
 
 .service-card:hover {
     transform:translateY(-7px);
-    border-color:rgba(59,130,246,.5);
+    background:rgba(255, 255, 255, 0.07);
+    border-color:rgba(96, 165, 250, 0.55);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 14px 35px rgba(59, 130, 246, 0.18);
 }
 
 .service-image {
-    height:240px;
+    position:relative;
+    width:100%;
     overflow:hidden;
+    flex:0 0 auto;
+    background:transparent;
 }
 
+/* BOLD SERVICE PHOTO */
 .service-image img {
     width:100%;
     height:100%;
     object-fit:cover;
+    object-position:center;
     transition:.5s;
+    filter:saturate(1.15) contrast(1.08);
+}
+
+/* Responsive grid box fit on desktop */
+@media (min-width:769px) {
+    .service-image {
+        aspect-ratio:16 / 10;
+        height:auto;
+        position:relative;
+    }
+    .service-image img {
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+}
+
+@media (max-width:768px) {
+    .service-image {
+        height:240px;
+        position:relative;
+    }
+    .service-image img {
+        position:absolute;
+        inset:0;
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
 }
 
 .service-card:hover .service-image img {
     transform:scale(1.06);
 }
 
+/* Transparent service text body */
 .service-body {
     padding:28px;
+    flex:1;
+    background:rgba(255, 255, 255, 0.015);
 }
 
 .service-icon {
     width:49px;
     height:49px;
-    background:rgba(59,130,246,.13);
+    background:rgba(59,130,246,.18);
     color:var(--blue-light);
     display:grid;
     place-items:center;
@@ -542,9 +598,10 @@ nav {
 }
 
 .service-body p {
-    color:var(--muted);
+    color:var(--text);
     font-size:14px;
     margin-bottom:20px;
+    opacity:.9;
 }
 
 .service-list {
@@ -704,11 +761,13 @@ nav {
     position:relative;
 }
 
+/* BOLD PORTFOLIO PHOTO */
 .project-image img {
     width:100%;
     height:100%;
     object-fit:cover;
     transition:.5s;
+    filter:saturate(1.12) contrast(1.06);
 }
 
 .project-card:hover .project-image img {
@@ -1147,12 +1206,13 @@ footer {
     }
 
     .hero-content {gap:60px}
-    .hero-image {width:85%;max-width:390px}
-    .hero-image img {height:430px}
-    .floating-card.one {left:-20px}
-    .floating-card.two {right:-20px}
+    .hero-image {width:100%;max-width:100%}
+    .hero-image img {height:420px;width:100%}
+    .floating-card.one {left:-10px}
+    .floating-card.two {right:-10px}
     .about-grid {gap:45px}
-    .about-image {max-width:430px}
+    .about-image {max-width:100%}
+    .about-image img {height:420px;width:100%}
     .about-badge {right:10px}
     .services-grid {grid-template-columns:1fr}
     .why-grid {grid-template-columns:repeat(2,1fr)}
@@ -1172,6 +1232,10 @@ footer {
     .trust-items {justify-content:center;gap:15px}
     .hero-buttons {flex-direction:column;align-items:stretch}
     .hero-buttons .btn {width:100%}
+    /* Bolder mobile photos */
+    .hero-image img {height:380px}
+    .about-image img {height:380px}
+    .project-image {height:230px}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -1183,6 +1247,46 @@ footer {
     .hero-text,.hero-image {animation:none}
     .reveal {opacity:1;transform:none}
 }
+
+/* Make the Virtual Assistant photo bolder & taller on mobile */
+@media (max-width:768px) {
+    .service-card:nth-child(2) .service-image {
+        height:290px;
+    }
+    .service-card:nth-child(2) .service-image img {
+        object-fit:cover;
+        object-position:center;
+        filter:saturate(1.35) contrast(1.15) brightness(1.03);
+        transform:scale(1.04);
+    }
+}
+
+
+/* Show complete About Me photo on desktop only */
+@media (min-width:769px) {
+    .about-image {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:12px;
+        padding:10px;
+        max-height:540px;
+    }
+
+    .about-image img {
+        width:100%;
+        height:auto;
+        max-height:520px;
+        object-fit:contain;
+        object-position:center;
+        border:none;
+        border-radius:8px;
+    }
+}
+
+
 </style>
 </head>
 
@@ -1263,7 +1367,7 @@ footer {
             </div>
 
             <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=900" alt="Kelvin profile picture placeholder">
+                <img src="logopicture.jpeg" alt="Brand Picture">
                 <div class="image-frame"></div>
 
                 <div class="floating-card one">
@@ -1304,7 +1408,7 @@ footer {
         <div class="about-grid">
 
             <div class="about-image reveal">
-                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=900" alt="Professional portrait placeholder">
+                <img src="mypicture.jpeg" alt="Kelvin Jnr_Profile Picture">
                 <div class="about-badge">Web Developer & VA</div>
             </div>
 
@@ -1371,7 +1475,7 @@ footer {
 
             <div class="service-card reveal">
                 <div class="service-image">
-                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900" alt="Web development workspace">
+                    <img src="frontendwork.jpeg" alt="Web development workspace">
                 </div>
 
                 <div class="service-body">
@@ -1395,7 +1499,7 @@ footer {
 
             <div class="service-card reveal">
                 <div class="service-image">
-                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" alt="Virtual assistant office workspace">
+                    <img src="virtualassitant.jpeg" alt="Virtual assistant office workspace">
                 </div>
 
                 <div class="service-body">
